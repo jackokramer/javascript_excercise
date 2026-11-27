@@ -16,11 +16,21 @@ if(leadsFromLocalStorage){
 }
 
 const tabs = [
-    {url: ""}
+    {url: "https://www.linkedin.com/in/per-harald-borgen/"}
 ]
 
 tabBtn.addEventListener('click',()=>{
-    console.log(tabs[0].url)
+    // Grab the URL of the current tab!
+        chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+        // since only one tab should be active and in the current window at once
+        // the return variable should only have one entry
+        var activeTab = tabs[0]
+        var activeTabId = activeTab.id // or do whatever you need
+
+    })
+    myLeads.push(tabs[0].url)
+    localStorage.setItem('myLeads', JSON.stringify(myLeads))
+    renders(myLeads)
 })
 
 function renders(leads){
@@ -45,6 +55,6 @@ saveButton.addEventListener('click',()=>{
     inputField.value = ' '
     localStorage.setItem('myLeads', JSON.stringify(myLeads))
     console.log(myLeads)
-    renders()
+    renders(myLeads)
 })
 
